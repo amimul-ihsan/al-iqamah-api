@@ -1,6 +1,6 @@
 export const GET = () => {
   return Response.json({
     status: 200,
-    massage: "API is running properly",
+    message: "API is running properly",
   });
 };

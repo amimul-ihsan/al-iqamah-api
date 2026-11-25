@@ -8,8 +8,8 @@ const methods = {
 };
 
 const getPrayerTimes = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
   date: string = formatDate(new Date()),
 ): Promise<PrayerTimesResponse> => {
@@ -27,8 +27,8 @@ const getPrayerTimes = async (
 };
 
 export const getWujubs = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
   date?: string,
 ) => {
@@ -49,8 +49,8 @@ export const getWujubs = async (
 };
 
 export const getFastingTimes = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
   date?: string,
 ) => {
@@ -66,8 +66,8 @@ export const getFastingTimes = async (
 };
 
 export const getForbiddenTimes = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
   date?: string,
 ) => {
@@ -85,8 +85,8 @@ export const getForbiddenTimes = async (
 };
 
 export const getNafals = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
   date?: string,
 ) => {
@@ -109,10 +109,10 @@ export const getNafals = async (
 };
 
 export const getTimingsByDate = async (
-  lat: string,
-  lon: string,
+  lat: number,
+  lon: number,
   method: "hanafi" | "shafi" = "hanafi",
-  date: string,
+  date?: string,
 ) => {
   const WUJUBS = await getWujubs(lat, lon, method, date);
   const NAFALS = await getNafals(lat, lon, method, date);
