@@ -1,7 +1,6 @@
 export type ProblemError = {
   param: string;
-  expected: string;
-  received: string | number | null;
+  message: string;
 };
 
 const STATUS_TITLES: Record<number, string> = {
@@ -12,7 +11,7 @@ const STATUS_TITLES: Record<number, string> = {
   504: "Gateway Timeout",
 };
 
-export const problemResponse = (
+export const errorResponse = (
   status: number,
   detail: string,
   errors: ProblemError[],
@@ -28,3 +27,23 @@ export const problemResponse = (
     { status, headers: { "Content-Type": "application/problem+json" } },
   );
 };
+
+export class UpstreamError extends Error {
+  constructor(
+    public readonly status: 500 | 502 | 504,
+    message: string,
+  ) {
+    super(message);
+    this.name = "UpstreamError";
+  }
+}
+
+export class ValidationError extends Error {
+  constructor(
+    public readonly status: 400 | 404,
+    message: string,
+  ) {
+    super(message);
+    this.name = "UpstreamError";
+  }
+}
