@@ -8,9 +8,9 @@ import z from "zod";
 
 const numberParam = (name: string, min: number, max: number) => {
   return z
-    .string()
+    .string({ error: `Invalid query: ${name} is required` })
     .trim()
-    .min(1, { error: `${name} is required` })
+    .min(1, { error: `Invalid query: ${name} is required` })
     .transform(Number)
     .pipe(
       z
@@ -21,7 +21,7 @@ const numberParam = (name: string, min: number, max: number) => {
 };
 
 export const QueryParamsSchema = z.object({
-  latitude: numberParam("latitude", -90, 90),
+  latitude: numberParam("latitude", -45, 45),
   longitude: numberParam("longitude", -180, 180),
   school: z.preprocess(
     (value) => (typeof value === "string" ? value.trim().toLowerCase() : value),
@@ -34,12 +34,14 @@ export const QueryParamsSchema = z.object({
   method: z
     .string()
     .refine((id) => SUPPORTED_METHOD_IDS.has(id), {
-      error: "Invalid method. read docs for detail",
+      error: "Invalid method id. see supported methods in `/method`",
     })
     .default("1"),
-  date: z.string({ error: "Date is reqired" }).refine(isValidDate, {
-    error: "Invalid date. Date must be in valid dd-mm-yyyy format",
-  }),
+  date: z
+    .string({ error: "Invalid query: date is required" })
+    .refine(isValidDate, {
+      error: "Invalid date: ate must be in valid dd-mm-yyyy format",
+    }),
 });
 
 export type QueryParamsType = z.infer<typeof QueryParamsSchema>;

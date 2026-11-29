@@ -1,5 +1,5 @@
 import { MAJHAB_SCHOOLS } from "@/configs/constants";
-import { UpstreamError } from "@/utils/error_handling_utils";
+import { AppError } from "@/utils/error_handling_utils";
 import { TimingsResponseSchema } from "@/validators/provider_response.schema";
 import { QueryParamsType } from "@/validators/query.schema";
 
@@ -25,18 +25,20 @@ export const getPrayerTimings = async (queryParams: QueryParamsType) => {
     });
   } catch (error) {
     console.error(error);
-    throw new UpstreamError(504, "provider is unreachable");
+    throw new AppError(504, "provider is unreachable");
   }
 
-  if (!fetchedTimingBuffur.ok)
-    throw new UpstreamError(502, "got error from provider");
+  if (!fetchedTimingBuffur.ok) {
+    const { code, data } = await fetchedTimingBuffur.json();
+    throw new AppError(code, data);
+  }
 
   const parsedResponse = TimingsResponseSchema.safeParse(
     await fetchedTimingBuffur.json(),
   );
 
   if (!parsedResponse.success)
-    throw new UpstreamError(502, "got invalid data from provider");
+    throw new AppError(502, "got invalid data from provider");
 
   return parsedResponse.data;
 };

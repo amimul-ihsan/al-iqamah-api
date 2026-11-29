@@ -14,7 +14,7 @@ const STATUS_TITLES: Record<number, string> = {
 export const errorResponse = (
   status: number,
   detail: string,
-  errors: ProblemError[] | null = null,
+  errors: ProblemError[] | null | object[] = null,
 ): Response => {
   return Response.json(
     {
@@ -29,30 +29,20 @@ export const errorResponse = (
 };
 
 export const throwErrorToClient = (error: unknown) => {
-  if (error instanceof UpstreamError)
+  if (error instanceof AppError)
     return errorResponse(error.status, error.message);
-  if (error instanceof ValidationError)
+  if (error instanceof AppError)
     return errorResponse(error.status, error.message, error.issues);
   return errorResponse(500, "something went wrong!");
 };
 
-export class UpstreamError extends Error {
+export class AppError extends Error {
   constructor(
-    public readonly status: 500 | 502 | 504,
+    public readonly status: number,
     message: string,
+    public readonly issues?: ProblemError[],
   ) {
     super(message);
     this.name = "UpstreamError";
-  }
-}
-
-export class ValidationError extends Error {
-  constructor(
-    public readonly status: 400 | 404,
-    message: string,
-    public readonly issues: ProblemError[],
-  ) {
-    super(message);
-    this.name = "ValidationError";
   }
 }

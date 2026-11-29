@@ -5,13 +5,14 @@ import { addMins } from "@/utils/timing_utils";
 import { getNextDay } from "@/utils/date_utils";
 
 export const getWajibTimings = async (params: QueryParamsType) => {
-  const timings = await getPrayerTimings(params);
-
   const nextDay = getNextDay(params.date);
-  const nextDayTimings = await getPrayerTimings({
-    ...params,
-    date: nextDay,
-  });
+  const [timings, nextDayTimings] = await Promise.all([
+    getPrayerTimings(params),
+    await getPrayerTimings({
+      ...params,
+      date: nextDay,
+    }),
+  ]);
 
   return formatWajibTimings(timings, nextDayTimings);
 };
