@@ -22,3 +22,10 @@ export const formatDate = (date: Date) => {
 
   return dateFormatter.format(date).replace(/\//g, "-");
 };
+
+export const getNextDay = (dateString: string) => {
+  const [day, month, year] = dateString.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + 1);
+  return formatDate(date);
+};

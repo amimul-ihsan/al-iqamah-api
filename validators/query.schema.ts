@@ -3,7 +3,7 @@ import {
   MAJHAB_SCHOOLS,
   SUPPORTED_METHOD_IDS,
 } from "@/configs/constants";
-import { formatDate, isValidDate } from "@/utils/date_utils";
+import { isValidDate } from "@/utils/date_utils";
 import z from "zod";
 
 const numberParam = (name: string, min: number, max: number) => {
@@ -25,7 +25,11 @@ export const QueryParamsSchema = z.object({
   longitude: numberParam("longitude", -180, 180),
   school: z.preprocess(
     (value) => (typeof value === "string" ? value.trim().toLowerCase() : value),
-    z.enum(MAJHAB_SCHOOLS).default(DEFAULT_SCHOOL),
+    z
+      .enum(MAJHAB_SCHOOLS, {
+        error: `Invalid school, expected: ${MAJHAB_SCHOOLS.join(" or ")}`,
+      })
+      .default(DEFAULT_SCHOOL),
   ),
   method: z
     .string()
@@ -33,10 +37,9 @@ export const QueryParamsSchema = z.object({
       error: "Invalid method. read docs for detail",
     })
     .default("1"),
-  date: z
-    .string()
-    .refine(isValidDate, { error: "Date must be in dd-mm-yyyy format" })
-    .default(formatDate(new Date())),
+  date: z.string({ error: "Date is reqired" }).refine(isValidDate, {
+    error: "Invalid date. Date must be in valid dd-mm-yyyy format",
+  }),
 });
 
 export type QueryParamsType = z.infer<typeof QueryParamsSchema>;

@@ -10,6 +10,7 @@ export const TimingsResponseSchema = z.object({
       Sunset: z.string(),
       Maghrib: z.string(),
       Isha: z.string(),
+      Imsak: z.string(),
     }),
   }),
 });

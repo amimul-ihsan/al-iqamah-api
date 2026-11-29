@@ -8,3 +8,8 @@ export const addMins = (time: string, offsetMin: number = 0) => {
 
   return `${formatNumberToString(Math.floor(total / 60))}:${formatNumberToString(total % 60)}`;
 };
+
+export const toMin = (time: string): number => {
+  const [hours, mins] = time.split(":").map((t) => Number(t));
+  return hours * 60 + mins;
+};
