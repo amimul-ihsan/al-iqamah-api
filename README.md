@@ -73,9 +73,9 @@ All successful JSON responses use `application/json`. Error responses use `appli
 | GET | `/api/v1/timings/nafl` | Returns Ishraq, Duha, Awwabin, and Tahajjud windows. |
 | GET | `/api/v1/timings/siyam` | Returns suhur and iftar times. |
 | POST, PUT, PATCH, DELETE | each route above | Returns `405` with a problem+json body. |
-| GET, POST, PUT, PATCH, DELETE | any unmatched path under `/api` | Returns `404` with a problem+json body. |
+| GET, POST, PUT, PATCH, DELETE | any unmatched path | Returns `404` with a problem+json body. |
 
-The catch-all handler is `app/api/[...slug]/route.ts`. It applies to unmatched `/api` paths.
+The catch-all handler is `app/[...slug]/route.ts`. It applies to unmatched paths.
 
 ## Query parameters
 
@@ -352,15 +352,16 @@ This API enforces no rate limit of its own and has no retry or backoff. A provid
 
 ```text
 .
-├── app/api/
+├── app/
 │   ├── [...slug]/route.ts
-│   └── v1/
+│   ├── route.ts
+│   └── api/v1/
 │       ├── health/route.ts
 │       ├── methods/route.ts
 │       └── timings/
-│           ├── route.ts
 │           ├── haram/route.ts
 │           ├── nafl/route.ts
+│           ├── route.ts
 │           ├── siyam/route.ts
 │           └── wajib/route.ts
 ├── configs/constants.ts
@@ -395,7 +396,7 @@ This API enforces no rate limit of its own and has no retry or backoff. A provid
 
 | Path | Role |
 | --- | --- |
-| `app/api/` | Route handlers for health, methods, timings, and the catch-all 404. |
+| `app/` | Root route, catch-all 404, and API route handlers under `api/v1/`. |
 | `configs/` | Schools, default values, forbidden-time minutes, and method ids. |
 | `libs/aladhan/` | Provider URL building, fetch, timeout, cache option, and response schema use. |
 | `libs/prayer_times/` | Derivation of wajib, haram, nafl, siyam, and combined responses. |
