@@ -1,18 +1,10 @@
 import { QueryParamsType } from "@/validators/query.schema";
-import { getPrayerTimings } from "../aladhan/client";
 import { TimingsResponseType } from "@/validators/provider_response.schema";
 import { addMins } from "@/utils/timing_utils";
-import { getNextDay } from "@/utils/date_utils";
+import { getTimings } from "../aladhan/client";
 
 export const getWajibTimings = async (params: QueryParamsType) => {
-  const nextDay = getNextDay(params.date);
-  const [timings, nextDayTimings] = await Promise.all([
-    getPrayerTimings(params),
-    await getPrayerTimings({
-      ...params,
-      date: nextDay,
-    }),
-  ]);
+  const { timings, nextDayTimings } = await getTimings(params);
 
   return formatWajibTimings(timings, nextDayTimings);
 };

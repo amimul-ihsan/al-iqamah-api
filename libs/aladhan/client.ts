@@ -1,4 +1,5 @@
 import { MAJHAB_SCHOOLS } from "@/configs/constants";
+import { getNextDay } from "@/utils/date_utils";
 import { AppError } from "@/utils/error_handling_utils";
 import { TimingsResponseSchema } from "@/validators/provider_response.schema";
 import { QueryParamsType } from "@/validators/query.schema";
@@ -41,4 +42,17 @@ export const getPrayerTimings = async (queryParams: QueryParamsType) => {
     throw new AppError(502, "got invalid data from provider");
 
   return parsedResponse.data;
+};
+
+export const getTimings = async (params: QueryParamsType) => {
+  const nextDay = getNextDay(params.date);
+  const [timings, nextDayTimings] = await Promise.all([
+    getPrayerTimings(params),
+    await getPrayerTimings({
+      ...params,
+      date: nextDay,
+    }),
+  ]);
+
+  return { timings, nextDayTimings };
 };

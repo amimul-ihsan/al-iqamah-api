@@ -4,3 +4,5 @@ export const GET = () => {
     message: "API is working properly",
   });
 };
+
+export { POST, PUT, PATCH, DELETE } from "@/utils/invalid_http_method_error";

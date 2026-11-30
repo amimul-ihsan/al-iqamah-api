@@ -1,5 +1,5 @@
 import { QueryParamsType } from "@/validators/query.schema";
-import { getPrayerTimings } from "../aladhan/client";
+import { getTimings } from "../aladhan/client";
 import { TimingsResponseType } from "@/validators/provider_response.schema";
 import { formatNumberToString } from "@/utils/formatters";
 import { addMins, toMin } from "@/utils/timing_utils";
@@ -7,17 +7,9 @@ import {
   SUNRISE_FORBIDDEN_MIN,
   ZAWAL_FORBIDDEN_MIN,
 } from "@/configs/constants";
-import { getNextDay } from "@/utils/date_utils";
 
 export const getNaflTimings = async (params: QueryParamsType) => {
-  const nextDay = getNextDay(params.date);
-  const [timings, nextDayTimings] = await Promise.all([
-    getPrayerTimings(params),
-    await getPrayerTimings({
-      ...params,
-      date: nextDay,
-    }),
-  ]);
+  const { timings, nextDayTimings } = await getTimings(params);
 
   return formatNaflTimings(timings, nextDayTimings);
 };

@@ -6,3 +6,5 @@ export const GET = () => {
     data: SUPPORTED_METHODS,
   });
 };
+
+export { POST, PUT, PATCH, DELETE } from "@/utils/invalid_http_method_error";

@@ -12,3 +12,5 @@ export async function GET(request: NextRequest) {
     return throwErrorToClient(error);
   }
 }
+
+export { POST, PUT, PATCH, DELETE } from "@/utils/invalid_http_method_error";

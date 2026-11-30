@@ -1,5 +1,5 @@
 import { QueryParamsType } from "@/validators/query.schema";
-import { getPrayerTimings } from "../aladhan/client";
+import { getTimings } from "../aladhan/client";
 import { TimingsResponseType } from "@/validators/provider_response.schema";
 import { addMins } from "@/utils/timing_utils";
 import {
@@ -9,7 +9,7 @@ import {
 } from "@/configs/constants";
 
 export const getHaramTimings = async (params: QueryParamsType) => {
-  const timings = await getPrayerTimings(params);
+  const { timings } = await getTimings(params);
 
   return formatHaramTimings(timings);
 };
