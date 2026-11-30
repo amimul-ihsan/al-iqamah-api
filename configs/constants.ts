@@ -20,8 +20,6 @@ export const SUPPORTED_METHODS = [
   { id: 12, name: "Union Organization islamic de France" },
   { id: 13, name: "Diyanet İşleri Başkanlığı, Turkey" },
   { id: 14, name: "Spiritual Administration of Muslims of Russia" },
-  // Requires the `shafaq` parameter.
-  { id: 15, name: "Moonsighting Committee Worldwide" },
   { id: 16, name: "Dubai (experimental)" },
   { id: 17, name: "Jabatan Kemajuan Islam Malaysia (JAKIM)" },
   { id: 18, name: "Tunisia" },
