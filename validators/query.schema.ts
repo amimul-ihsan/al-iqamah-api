@@ -34,13 +34,13 @@ export const QueryParamsSchema = z.object({
   method: z
     .string()
     .refine((id) => SUPPORTED_METHOD_IDS.has(id), {
-      error: "Invalid method id. see supported methods in `/method`",
+      error: "Invalid method id. see supported methods in `/methods`",
     })
     .default("1"),
   date: z
     .string({ error: "Invalid query: date is required" })
     .refine(isValidDate, {
-      error: "Invalid date: ate must be in valid dd-mm-yyyy format",
+      error: "Invalid date: date must be in valid dd-mm-yyyy format",
     }),
 });
 

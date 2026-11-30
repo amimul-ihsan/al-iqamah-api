@@ -1,5 +1,5 @@
 import { QueryParamsType } from "@/validators/query.schema";
-import { getTimings } from "../aladhan/client";
+import { getPrayerTimings } from "../aladhan/client";
 import { TimingsResponseType } from "@/validators/provider_response.schema";
 import { addMins } from "@/utils/timing_utils";
 import {
@@ -9,7 +9,7 @@ import {
 } from "@/configs/constants";
 
 export const getHaramTimings = async (params: QueryParamsType) => {
-  const { timings } = await getTimings(params);
+  const timings = await getPrayerTimings(params);
 
   return formatHaramTimings(timings);
 };
@@ -19,7 +19,7 @@ export const formatHaramTimings = (timingsResponse: TimingsResponseType) => {
 
   return {
     sunrise: { start: Sunrise, end: addMins(Sunrise, +SUNRISE_FORBIDDEN_MIN) },
-    jawal: {
+    zawal: {
       start: addMins(Dhuhr, -ZAWAL_FORBIDDEN_MIN),
       end: addMins(Dhuhr, -1),
     },

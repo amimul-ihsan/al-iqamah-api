@@ -6,6 +6,7 @@ export type ProblemError = {
 const STATUS_TITLES: Record<number, string> = {
   400: "Bad Request",
   404: "Not Found",
+  405: "Requested HTTP method not allowed",
   500: "Internal Server Error",
   502: "Bad Gateway",
   504: "Gateway Timeout",
@@ -30,8 +31,6 @@ export const errorResponse = (
 
 export const throwErrorToClient = (error: unknown) => {
   if (error instanceof AppError)
-    return errorResponse(error.status, error.message);
-  if (error instanceof AppError)
     return errorResponse(error.status, error.message, error.issues);
   return errorResponse(500, "something went wrong!");
 };
@@ -43,6 +42,6 @@ export class AppError extends Error {
     public readonly issues?: ProblemError[],
   ) {
     super(message);
-    this.name = "UpstreamError";
+    this.name = "AppError";
   }
 }

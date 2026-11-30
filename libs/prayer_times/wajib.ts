@@ -13,14 +13,14 @@ export const formatWajibTimings = (
   timingsResponse: TimingsResponseType,
   nextDayTimingsResponse: TimingsResponseType,
 ) => {
-  const { Fajr, Dhuhr, Asr, Maghrib, Isha, Sunrise, Sunset } =
+  const { Fajr, Dhuhr, Asr, Maghrib, Isha, Sunrise } =
     timingsResponse.data.timings;
   const { Fajr: nextDayFajr } = nextDayTimingsResponse.data.timings;
 
   return {
     fajr: { start: Fajr, end: addMins(Sunrise, -1) },
     dhuhr: { start: Dhuhr, end: addMins(Asr, -1) },
-    asr: { start: Asr, end: addMins(Sunset, -1) },
+    asr: { start: Asr, end: addMins(Maghrib, -1) },
     maghrib: { start: Maghrib, end: addMins(Isha, -1) },
     isha: { start: Isha, end: addMins(nextDayFajr, -1) },
   };

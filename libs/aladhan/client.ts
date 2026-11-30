@@ -17,10 +17,10 @@ export const getPrayerTimings = async (queryParams: QueryParamsType) => {
 
   const url = `${PROVIDER_BASE_URL}/timings/${date}?${params.toString()}`;
 
-  let fetchedTimingBuffur;
+  let fetchedTimingBuffer;
 
   try {
-    fetchedTimingBuffur = await fetch(url, {
+    fetchedTimingBuffer = await fetch(url, {
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4000),
     });
@@ -29,13 +29,18 @@ export const getPrayerTimings = async (queryParams: QueryParamsType) => {
     throw new AppError(504, "provider is unreachable");
   }
 
-  if (!fetchedTimingBuffur.ok) {
-    const { code, data } = await fetchedTimingBuffur.json();
-    throw new AppError(code, data);
+  if (!fetchedTimingBuffer.ok) {
+    console.log(await fetchedTimingBuffer.json());
+    throw new AppError(
+      fetchedTimingBuffer.status,
+      fetchedTimingBuffer.status === 400
+        ? "Provider didn't take your params"
+        : "Got error from provider",
+    );
   }
 
   const parsedResponse = TimingsResponseSchema.safeParse(
-    await fetchedTimingBuffur.json(),
+    await fetchedTimingBuffer.json(),
   );
 
   if (!parsedResponse.success)
@@ -48,7 +53,7 @@ export const getTimings = async (params: QueryParamsType) => {
   const nextDay = getNextDay(params.date);
   const [timings, nextDayTimings] = await Promise.all([
     getPrayerTimings(params),
-    await getPrayerTimings({
+    getPrayerTimings({
       ...params,
       date: nextDay,
     }),

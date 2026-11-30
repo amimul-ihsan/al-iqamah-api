@@ -1,9 +1,9 @@
 import { QueryParamsType } from "@/validators/query.schema";
 import { TimingsResponseType } from "@/validators/provider_response.schema";
-import { getTimings } from "../aladhan/client";
+import { getPrayerTimings } from "../aladhan/client";
 
 export const getSiyamTimings = async (params: QueryParamsType) => {
-  const { timings } = await getTimings(params);
+  const timings = await getPrayerTimings(params);
 
   return formatSiyamTimings(timings);
 };
